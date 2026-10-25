@@ -28,6 +28,7 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { AuthInitializer } from "@/components/auth/AuthInitializer";
 import { useAuthStore } from "@/store/auth.store";
 import { authApiService } from "@/services/auth.service";
+import { AdminPage } from "@/pages/AdminPage";
 
 /* ---------- Landing / Dashboard home ---------- */
 function HomePage() {
@@ -326,6 +327,14 @@ export function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminPage />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Example of a future protected route */}
         <Route

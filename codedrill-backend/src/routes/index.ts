@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { healthRouter } from './health.routes.js';
 import { authRouter } from './auth.routes.js';
 import { sendSuccess } from '../utils/apiResponse.util.js';
+import { questionRouter } from './question.routes.js';
 
 export const apiRouter = Router();
 
@@ -23,3 +24,4 @@ apiRouter.use('/health', healthRouter);
 
 // Mount auth routes under /api/v1/auth
 apiRouter.use('/auth', authRouter);
+apiRouter.use('/admin/questions', questionRouter);

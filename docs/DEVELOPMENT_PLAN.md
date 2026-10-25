@@ -77,19 +77,19 @@ M9: Daily & Mock ──────► M10: Security, Polish & Deploy
 ## Milestone 3: Content Models, Admin CRUD & Seed Data
 *Objective:* Build curriculum data layer (tracks, topics, questions), admin management API, and database seeder.
 
-- [ ] **Task 3.1: Content Models (Track, Topic, Question)**
+- [x] **Task 3.1: Content Models (Track, Topic, Question)**
   - **Dependencies:** Task 1.1
   - **Estimate:** 3.5h
   - **Acceptance Criteria:** Mongoose schemas supporting 5 question types with compound indexes and validation.
-- [ ] **Task 3.2: Admin Question CRUD & Bulk Import Service**
+- [x] **Task 3.2: Admin Question CRUD & Bulk Import Service**
   - **Dependencies:** Task 3.1, Task 2.3
   - **Estimate:** 4h
   - **Acceptance Criteria:** Admin endpoints for creating, updating, and bulk importing questions via JSON/CSV with dry-run verification.
-- [ ] **Task 3.3: Database Seeder Script (30 Collections + 30 DSA)**
+- [x] **Task 3.3: Database Seeder Script (30 Collections + 30 DSA)**
   - **Dependencies:** Task 3.1
   - **Estimate:** 4h
   - **Acceptance Criteria:** Executing `npm run seed` populates all tracks, topics, and at least 60 comprehensive questions covering all 5 modalities.
-- [ ] **Task 3.4: Admin Portal Frontend**
+- [x] **Task 3.4: Admin Portal Frontend**
   - **Dependencies:** Task 3.2, Task 2.5
   - **Estimate:** 4h
   - **Acceptance Criteria:** Admin dashboard with question list, JSON upload dropzone with syntax validation, and preview table.
