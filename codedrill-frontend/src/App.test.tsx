@@ -1,9 +1,25 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, act } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import App from "./App";
+import { useAuthStore } from "./store/auth.store";
 
 describe("App Component", () => {
   beforeEach(() => {
+    useAuthStore.setState({
+      accessToken: "test-token",
+      user: {
+        id: "test-user",
+        email: "test@example.com",
+        displayName: "Test User",
+        role: "user",
+        streak: {
+          currentStreak: 5,
+          longestStreak: 5,
+          lastActiveDate: null,
+        },
+      },
+    });
     vi.stubGlobal(
       "fetch",
       vi.fn().mockImplementation(() =>
@@ -17,12 +33,17 @@ describe("App Component", () => {
   });
 
   afterEach(() => {
+    useAuthStore.getState().logout();
     vi.unstubAllGlobals();
   });
 
   it("renders CodeDrill brand and main track cards", async () => {
     await act(async () => {
-      render(<App />);
+      render(
+        <MemoryRouter>
+          <App />
+        </MemoryRouter>,
+      );
     });
 
     const brandElements = screen.getAllByText(/CodeDrill/i);
@@ -36,7 +57,11 @@ describe("App Component", () => {
 
   it("renders streak indicator and 5 practice modalities", async () => {
     await act(async () => {
-      render(<App />);
+      render(
+        <MemoryRouter>
+          <App />
+        </MemoryRouter>,
+      );
     });
 
     expect(screen.getByText(/5 Day Streak/i)).toBeInTheDocument();
