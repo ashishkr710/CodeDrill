@@ -9,6 +9,17 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Card,
   CardContent,
@@ -16,6 +27,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { useAuthStore } from "@/store/auth.store";
 
 interface Question {
@@ -68,6 +87,9 @@ export function AdminPage() {
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [questionToDelete, setQuestionToDelete] = useState<Question | null>(
+    null,
+  );
 
   const loadQuestions = useCallback(async () => {
     if (!accessToken) return;
@@ -118,7 +140,6 @@ export function AdminPage() {
   }
 
   const removeQuestion = async (id: string) => {
-    if (!window.confirm("Delete this question?")) return;
     try {
       await adminRequest(`/admin/questions/${id}`, accessToken, {
         method: "DELETE",
@@ -131,6 +152,12 @@ export function AdminPage() {
           : "Unable to delete question",
       );
     }
+  };
+
+  const confirmRemoveQuestion = async () => {
+    if (!questionToDelete) return;
+    await removeQuestion(questionToDelete._id);
+    setQuestionToDelete(null);
   };
 
   const validateImport = async () => {
@@ -163,7 +190,7 @@ export function AdminPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 p-6 sm:p-10">
+    <main className="min-h-screen bg-background text-foreground p-6 sm:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -185,10 +212,10 @@ export function AdminPage() {
           </Button>
         </header>
         {error && (
-          <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-rose-300 flex gap-2">
+          <Alert variant="destructive">
             <AlertCircle className="h-5 w-5" />
-            {error}
-          </div>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         )}
         <div className="grid lg:grid-cols-[1.5fr_1fr] gap-6">
           <Card>
@@ -197,58 +224,57 @@ export function AdminPage() {
               <CardDescription>
                 Search and review active curriculum content.
               </CardDescription>
-              <input
+              <Input
                 aria-label="Search questions"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search by title..."
-                className="mt-3 h-10 rounded-md border border-slate-700 bg-slate-950 px-3 text-sm"
+                className="mt-3"
               />
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="text-slate-400 border-b border-slate-800">
-                    <tr>
-                      <th className="py-3">Title</th>
-                      <th>Track</th>
-                      <th>Type</th>
-                      <th>Level</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Track</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Level</TableHead>
+                      <TableHead />
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {questions.map((question) => (
-                      <tr
-                        key={question._id}
-                        className="border-b border-slate-800/70"
-                      >
-                        <td className="py-3 pr-3 font-medium">
+                      <TableRow key={question._id}>
+                        <TableCell className="font-medium">
                           {question.title}
-                        </td>
-                        <td>
+                        </TableCell>
+                        <TableCell>
                           <Badge variant="outline">
                             {question.trackSlug === "dsa" ? "DSA" : "Java"}
                           </Badge>
-                        </td>
-                        <td className="text-slate-400">{question.type}</td>
-                        <td className="text-slate-400">
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {question.type}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
                           {question.difficulty}
-                        </td>
-                        <td>
+                        </TableCell>
+                        <TableCell>
                           <Button
                             aria-label={`Delete ${question.title}`}
                             variant="ghost"
                             size="icon"
-                            onClick={() => void removeQuestion(question._id)}
+                            onClick={() => setQuestionToDelete(question)}
                           >
                             <Trash2 className="h-4 w-4 text-rose-400" />
                           </Button>
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
                 {!loading && questions.length === 0 && (
                   <p className="py-8 text-center text-slate-500">
                     No questions found.
@@ -281,7 +307,7 @@ export function AdminPage() {
                   </Button>
                 ))}
               </div>
-              <textarea
+              <Textarea
                 aria-label="Import content"
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
@@ -291,7 +317,7 @@ export function AdminPage() {
                     ? '[{"trackSlug":"dsa",...}]'
                     : "trackSlug,topicId,type,title,..."
                 }
-                className="w-full rounded-md border border-slate-700 bg-slate-950 p-3 font-mono text-xs"
+                className="font-mono text-xs"
               />
               {preview === "invalid" && (
                 <p className="text-rose-300 text-sm">JSON syntax is invalid.</p>
@@ -314,6 +340,33 @@ export function AdminPage() {
           </Card>
         </div>
       </div>
+      <Dialog
+        open={questionToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setQuestionToDelete(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete question?</DialogTitle>
+            <DialogDescription>
+              This will permanently remove “{questionToDelete?.title}” from the
+              curriculum.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setQuestionToDelete(null)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => void confirmRemoveQuestion()}
+            >
+              Delete question
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }

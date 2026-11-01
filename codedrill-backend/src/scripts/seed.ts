@@ -34,6 +34,51 @@ const types: QuestionType[] = [
   'interview_short_answer'
 ];
 
+function studyContent(title: string, trackSlug: 'java-collections' | 'dsa') {
+  const subject =
+    trackSlug === 'java-collections'
+      ? 'Java Collections'
+      : 'data structures and algorithmic patterns';
+  return {
+    markdownContent: `# ${title}
+
+## What to learn
+
+This guide covers the core ${subject} concepts behind **${title}**. Focus on the invariants, trade-offs, and implementation details that affect correctness and performance.
+
+## Practice checklist
+
+- Identify the data structure or pattern involved.
+- State the expected time and space complexity.
+- Explain the edge cases before choosing an implementation.
+
+> Use the practice drills after reading this guide to reinforce the ideas with active recall.`,
+    cheatSheet: [
+      {
+        operation: 'Lookup',
+        averageTime: 'O(1)',
+        worstTime: 'O(n)',
+        spaceComplexity: 'O(n)',
+        notes: 'Depends on the underlying representation and input distribution.'
+      },
+      {
+        operation: 'Insert',
+        averageTime: 'O(1)',
+        worstTime: 'O(n)',
+        spaceComplexity: 'O(n)',
+        notes: 'Resizing, rebalancing, or shifting can affect the worst case.'
+      },
+      {
+        operation: 'Remove',
+        averageTime: 'O(1)',
+        worstTime: 'O(n)',
+        spaceComplexity: 'O(n)',
+        notes: 'Account for cleanup work and any maintained ordering guarantees.'
+      }
+    ]
+  };
+}
+
 function payload(type: QuestionType, index: number) {
   const answer = `answer-${index}`;
   if (type === 'mcq')
@@ -118,7 +163,8 @@ async function seed(): Promise<void> {
       title,
       description: `${title} fundamentals and interview contracts.`,
       displayOrder: index,
-      estimatedReadTimeMinutes: 12
+      estimatedReadTimeMinutes: 12,
+      ...studyContent(title, 'java-collections')
     })),
     ...dsaTopics.map(([slug, title], index) => ({
       trackSlug: 'dsa' as const,
@@ -126,7 +172,8 @@ async function seed(): Promise<void> {
       title,
       description: `${title} patterns and implementation techniques.`,
       displayOrder: index,
-      estimatedReadTimeMinutes: 15
+      estimatedReadTimeMinutes: 15,
+      ...studyContent(title, 'dsa')
     }))
   ]);
   const questions = Array.from({ length: 60 }, (_, index) => {

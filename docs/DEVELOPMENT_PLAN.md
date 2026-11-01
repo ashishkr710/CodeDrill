@@ -1,7 +1,7 @@
 # CodeDrill — Master Development & Implementation Plan
 
 **Version:** 1.0.0  
-**Status:** Milestone 2 Complete — Starting Milestone 3  
+**Status:** Milestone 4 Complete  
 **Author:** Full-Stack TypeScript Architect  
 
 ---
@@ -99,19 +99,19 @@ M9: Daily & Mock ──────► M10: Security, Polish & Deploy
 ## Milestone 4: Learn Mode & Curriculum Browser
 *Objective:* Implement the study guide system with markdown notes, visual diagrams, and complexity cheat sheets.
 
-- [ ] **Task 4.1: Curriculum Backend API**
+- [x] **Task 4.1: Curriculum Backend API**
   - **Dependencies:** Task 3.1
   - **Estimate:** 2h
   - **Acceptance Criteria:** `GET /tracks` and `GET /topics/:slug` returning topics, markdown study notes, and complexity tables.
-- [ ] **Task 4.2: Frontend Markdown Study Notes Renderer**
+- [x] **Task 4.2: Frontend Markdown Study Notes Renderer**
   - **Dependencies:** Task 4.1, Task 1.2
   - **Estimate:** 3h
   - **Acceptance Criteria:** React Markdown component supporting syntax-highlighted code blocks, copy-to-clipboard buttons, and responsive tables.
-- [ ] **Task 4.3: Interactive Complexity Cheat Sheets**
+- [x] **Task 4.3: Interactive Complexity Cheat Sheets**
   - **Dependencies:** Task 4.1
   - **Estimate:** 2.5h
   - **Acceptance Criteria:** Filterable and sortable big-O cheat sheet table for Collections operations (`get`, `put`, `remove`, `contains`).
-- [ ] **Task 4.4: Learn Mode Track & Topic Browser Pages**
+- [x] **Task 4.4: Learn Mode Track & Topic Browser Pages**
   - **Dependencies:** Task 4.2, Task 4.3
   - **Estimate:** 3h
   - **Acceptance Criteria:** Responsive Track selection cards and Topic drawer with reading time estimation and "Start Practice" CTA.
