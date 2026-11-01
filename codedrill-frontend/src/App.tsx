@@ -9,6 +9,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   Flame,
   Code2,
@@ -29,6 +30,7 @@ import { AuthInitializer } from "@/components/auth/AuthInitializer";
 import { useAuthStore } from "@/store/auth.store";
 import { authApiService } from "@/services/auth.service";
 import { AdminPage } from "@/pages/AdminPage";
+import { LearnPage } from "@/pages/LearnPage";
 
 /* ---------- Landing / Dashboard home ---------- */
 function HomePage() {
@@ -52,46 +54,63 @@ function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Navigation */}
-      <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <Code2 className="h-5 w-5 text-white" />
+            <div className="h-10 w-10 rounded-xl border border-border bg-secondary flex items-center justify-center shadow-sm group-hover:bg-accent transition-colors">
+              <Code2 className="h-5 w-5 text-foreground" />
             </div>
             <div>
-              <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+              <span className="font-bold text-lg tracking-tight text-foreground">
                 CodeDrill
               </span>
-              <span className="text-xs text-indigo-400 font-mono ml-2">
+              <span className="text-xs text-muted-foreground font-mono ml-2">
                 v1.0
               </span>
             </div>
           </Link>
 
+          <nav className="hidden lg:flex items-center gap-6 ml-8 mr-auto text-sm">
+            {["Home", "Learn", "Practice", "Progress", "Docs"].map((item) => (
+              <Link
+                key={item}
+                to={item === "Home" ? "/" : item === "Learn" ? "/learn" : "#"}
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {item}
+              </Link>
+            ))}
+          </nav>
+
           <div className="flex items-center gap-4">
+            <Input
+              aria-label="Search CodeDrill"
+              placeholder="Search..."
+              className="hidden h-9 w-44 bg-muted xl:block"
+            />
             {/* Streak badge */}
             {user && (
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
-                <Flame className="h-4 w-4 text-amber-400 fill-amber-400 animate-pulse" />
+              <Badge variant="secondary" className="gap-2">
+                <Flame className="h-4 w-4 animate-pulse" />
                 <span>{user.streak.currentStreak} Day Streak</span>
-              </div>
+              </Badge>
             )}
 
             {/* API status */}
             <div className="flex items-center gap-2 text-xs">
               {apiStatus === "online" && (
-                <span className="inline-flex items-center gap-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+                <Badge variant="secondary" className="gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground animate-ping" />
                   API Online
-                </span>
+                </Badge>
               )}
               {apiStatus === "offline" && (
-                <span className="inline-flex items-center gap-1.5 text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-full">
+                <Badge variant="destructive" className="gap-1.5">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   API Offline
-                </span>
+                </Badge>
               )}
               {apiStatus === "checking" && (
                 <span className="text-slate-400">Connecting...</span>
@@ -101,10 +120,10 @@ function HomePage() {
             {/* Auth CTA */}
             {accessToken && user ? (
               <div className="flex items-center gap-2">
-                <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/60 border border-slate-700/50 text-slate-300 text-xs">
-                  <User className="h-3.5 w-3.5 text-indigo-400" />
+                <Badge variant="outline" className="hidden gap-2 sm:flex">
+                  <User className="h-3.5 w-3.5" />
                   <span>{user.displayName}</span>
-                </div>
+                </Badge>
                 <Button
                   id="logout-btn"
                   size="sm"
@@ -212,13 +231,13 @@ function HomePage() {
               color: "text-cyan-400",
             },
           ].map((item, idx) => (
-            <div
+            <Card
               key={idx}
-              className="flex items-center gap-2 p-3 rounded-lg border border-slate-800/80 bg-slate-900/40 text-xs font-medium text-slate-300"
+              className="flex items-center gap-2 p-3 text-xs font-medium"
             >
               <item.icon className={`h-4 w-4 ${item.color}`} />
               <span>{item.label}</span>
-            </div>
+            </Card>
           ))}
         </div>
 
@@ -251,12 +270,9 @@ function HomePage() {
                   "equals/hashCode",
                   "TreeMap & NavigableMap",
                 ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-1 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50"
-                  >
+                  <Badge key={tag} variant="outline">
                     {tag}
-                  </span>
+                  </Badge>
                 ))}
               </div>
               <Button className="w-full mt-4" variant="default">
@@ -292,12 +308,9 @@ function HomePage() {
                   "Graph Traversals",
                   "Dynamic Programming",
                 ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-1 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50"
-                  >
+                  <Badge key={tag} variant="outline">
                     {tag}
-                  </span>
+                  </Badge>
                 ))}
               </div>
               <Button className="w-full mt-4 bg-emerald-600 hover:bg-emerald-500 text-white">
@@ -327,6 +340,9 @@ export function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/learn" element={<LearnPage />} />
+        <Route path="/learn/:trackSlug" element={<LearnPage />} />
+        <Route path="/learn/:trackSlug/:topicSlug" element={<LearnPage />} />
         <Route
           path="/admin"
           element={

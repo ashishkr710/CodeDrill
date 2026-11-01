@@ -548,6 +548,12 @@ paths:
           required: true
           schema:
             type: string
+        - name: trackSlug
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [java-collections, dsa]
       responses:
         '200':
           description: Topic full content
