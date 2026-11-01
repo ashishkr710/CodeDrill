@@ -11,6 +11,10 @@ import { Code2, Mail, Lock, Loader2, LogIn, Flame } from "lucide-react";
 import { authApiService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/auth.store";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 /* ---------- Zod schema ---------- */
 const loginSchema = z.object({
@@ -58,27 +62,20 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-violet-600/15 rounded-full blur-[100px]" />
-      </div>
-
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4 relative overflow-hidden">
       {/* Logo */}
       <Link to="/" className="flex items-center gap-3 mb-8 group">
-        <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-          <Code2 className="h-5 w-5 text-white" />
+        <div className="h-10 w-10 rounded-xl border border-border bg-secondary flex items-center justify-center shadow-sm group-hover:bg-accent transition-colors">
+          <Code2 className="h-5 w-5 text-foreground" />
         </div>
-        <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+        <span className="font-bold text-xl tracking-tight text-foreground">
           CodeDrill
         </span>
       </Link>
 
       {/* Card */}
-      <div className="relative w-full max-w-md">
-        <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 to-violet-500/20 rounded-2xl blur-xl" />
-        <div className="relative bg-slate-900/80 backdrop-blur-xl border border-slate-700/60 rounded-2xl p-8 shadow-2xl">
+      <Card className="w-full max-w-md">
+        <CardContent className="p-8">
           {/* Header */}
           <div className="mb-8 text-center">
             <h1 className="text-2xl font-bold text-white mb-1">Welcome back</h1>
@@ -88,12 +85,12 @@ export function LoginPage() {
           </div>
 
           {/* Streak reminder */}
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20 mb-6">
-            <Flame className="h-4 w-4 text-amber-400 fill-amber-400 flex-shrink-0" />
-            <p className="text-xs text-amber-300 font-medium">
+          <Alert className="mb-6">
+            <Flame className="h-4 w-4" />
+            <AlertDescription className="text-xs font-medium">
               Don't break your streak — sign in to keep it alive!
-            </p>
-          </div>
+            </AlertDescription>
+          </Alert>
 
           {/* Form */}
           <form
@@ -103,35 +100,26 @@ export function LoginPage() {
           >
             {/* Root error */}
             {errors.root && (
-              <div className="px-4 py-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
-                {errors.root.message}
-              </div>
+              <Alert variant="destructive">
+                <AlertDescription>{errors.root.message}</AlertDescription>
+              </Alert>
             )}
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="login-email"
-                className="text-sm font-medium text-slate-300"
-              >
-                Email address
-              </label>
+              <Label htmlFor="login-email">Email address</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="login-email"
                   type="email"
                   autoComplete="email"
                   {...register("email")}
                   placeholder="you@example.com"
-                  className={`w-full bg-slate-800/60 border ${
+                  className={`pl-10 ${
                     errors.email
-                      ? "border-rose-500/70 focus:border-rose-500"
-                      : "border-slate-700/60 focus:border-indigo-500/80"
-                  } rounded-xl pl-10 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors focus:ring-2 ${
-                    errors.email
-                      ? "focus:ring-rose-500/20"
-                      : "focus:ring-indigo-500/20"
+                      ? "border-destructive focus-visible:ring-destructive"
+                      : ""
                   }`}
                 />
               </div>
@@ -144,28 +132,19 @@ export function LoginPage() {
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="login-password"
-                className="text-sm font-medium text-slate-300"
-              >
-                Password
-              </label>
+              <Label htmlFor="login-password">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="login-password"
                   type="password"
                   autoComplete="current-password"
                   {...register("password")}
                   placeholder="••••••••"
-                  className={`w-full bg-slate-800/60 border ${
+                  className={`pl-10 ${
                     errors.password
-                      ? "border-rose-500/70 focus:border-rose-500"
-                      : "border-slate-700/60 focus:border-indigo-500/80"
-                  } rounded-xl pl-10 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors focus:ring-2 ${
-                    errors.password
-                      ? "focus:ring-rose-500/20"
-                      : "focus:ring-indigo-500/20"
+                      ? "border-destructive focus-visible:ring-destructive"
+                      : ""
                   }`}
                 />
               </div>
@@ -181,7 +160,7 @@ export function LoginPage() {
               id="login-submit-btn"
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-11 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full"
             >
               {isSubmitting ? (
                 <>
@@ -207,8 +186,8 @@ export function LoginPage() {
               Create one free
             </Link>
           </p>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

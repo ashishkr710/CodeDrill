@@ -11,6 +11,11 @@ import { Code2, Mail, Lock, User, Loader2, Sparkles } from "lucide-react";
 import { authApiService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/auth.store";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 /* ---------- Zod schema ---------- */
 const registerSchema = z
@@ -99,40 +104,29 @@ export function RegisterPage() {
   };
 
   const fieldClass = (hasError: boolean) =>
-    `w-full bg-slate-800/60 border ${
-      hasError
-        ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20"
-        : "border-slate-700/60 focus:border-indigo-500/80 focus:ring-indigo-500/20"
-    } rounded-xl pl-10 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors focus:ring-2`;
+    `pl-10 ${hasError ? "border-destructive focus-visible:ring-destructive" : ""}`;
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Ambient glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-15%] right-[-10%] w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[100px]" />
-      </div>
-
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4 relative overflow-hidden">
       {/* Logo */}
       <Link to="/" className="flex items-center gap-3 mb-8 group">
-        <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-          <Code2 className="h-5 w-5 text-white" />
+        <div className="h-10 w-10 rounded-xl border border-border bg-secondary flex items-center justify-center shadow-sm group-hover:bg-accent transition-colors">
+          <Code2 className="h-5 w-5 text-foreground" />
         </div>
-        <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+        <span className="font-bold text-xl tracking-tight text-foreground">
           CodeDrill
         </span>
       </Link>
 
       {/* Card */}
-      <div className="relative w-full max-w-md">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-2xl blur-xl" />
-        <div className="relative bg-slate-900/80 backdrop-blur-xl border border-slate-700/60 rounded-2xl p-8 shadow-2xl">
+      <Card className="w-full max-w-md">
+        <CardContent className="p-8">
           {/* Header */}
           <div className="mb-6 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4">
+            <Badge className="mb-4 gap-2">
               <Sparkles className="h-3.5 w-3.5" />
               Free forever — no credit card needed
-            </div>
+            </Badge>
             <h1 className="text-2xl font-bold text-white mb-1">
               Create your account
             </h1>
@@ -149,22 +143,17 @@ export function RegisterPage() {
           >
             {/* Root error */}
             {errors.root && (
-              <div className="px-4 py-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
-                {errors.root.message}
-              </div>
+              <Alert variant="destructive">
+                <AlertDescription>{errors.root.message}</AlertDescription>
+              </Alert>
             )}
 
             {/* Display Name */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="register-display-name"
-                className="text-sm font-medium text-slate-300"
-              >
-                Display name
-              </label>
+              <Label htmlFor="register-display-name">Display name</Label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="register-display-name"
                   type="text"
                   autoComplete="name"
@@ -182,15 +171,10 @@ export function RegisterPage() {
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="register-email"
-                className="text-sm font-medium text-slate-300"
-              >
-                Email address
-              </label>
+              <Label htmlFor="register-email">Email address</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="register-email"
                   type="email"
                   autoComplete="email"
@@ -206,15 +190,10 @@ export function RegisterPage() {
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="register-password"
-                className="text-sm font-medium text-slate-300"
-              >
-                Password
-              </label>
+              <Label htmlFor="register-password">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="register-password"
                   type="password"
                   autoComplete="new-password"
@@ -258,15 +237,12 @@ export function RegisterPage() {
 
             {/* Confirm Password */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="register-confirm-password"
-                className="text-sm font-medium text-slate-300"
-              >
+              <Label htmlFor="register-confirm-password">
                 Confirm password
-              </label>
+              </Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
-                <input
+                <Input
                   id="register-confirm-password"
                   type="password"
                   autoComplete="new-password"
@@ -287,7 +263,7 @@ export function RegisterPage() {
               id="register-submit-btn"
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-11 mt-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full mt-2"
             >
               {isSubmitting ? (
                 <>
@@ -317,8 +293,8 @@ export function RegisterPage() {
               Sign in
             </Link>
           </p>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
